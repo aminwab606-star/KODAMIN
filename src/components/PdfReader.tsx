@@ -6,6 +6,7 @@ import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { saveLastPage } from "@/app/library/actions";
+import FavoriteButton from "@/components/FavoriteButton";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
@@ -19,13 +20,13 @@ type Props = {
   allowDownload: boolean;
   initialPage: number;
   loggedIn: boolean;
+  initialFavorite: boolean;
 };
 
-export default function PdfReader({ bookId, title, fileUrl, allowDownload, initialPage, loggedIn }: Props) {
+export default function PdfReader({ bookId, title, fileUrl, allowDownload, initialPage, loggedIn, initialFavorite }: Props) {
   const [numPages, setNumPages] = useState<number>(0);
   const [page, setPage] = useState<number>(initialPage || 1);
   const [scale, setScale] = useState<number>(1);
-  const [favoriteHint, setFavoriteHint] = useState(false);
 
   const file = useMemo(() => ({ url: fileUrl }), [fileUrl]);
 
@@ -52,16 +53,9 @@ export default function PdfReader({ bookId, title, fileUrl, allowDownload, initi
           ) : (
             <span className="text-xs text-stone-500">التحميل غير مسموح</span>
           )}
-          {!loggedIn && (
-            <button onClick={() => setFavoriteHint(true)} className="rounded-lg border bg-white px-3 py-1.5">♡</button>
-          )}
+          <FavoriteButton bookId={bookId} initial={initialFavorite} loggedIn={loggedIn} />
         </div>
       </div>
-      {favoriteHint && (
-        <p className="text-sm text-stone-600">
-          <Link href="/account/login" className="text-indigo-700 underline">سجّل الدخول</Link> لحفظ المفضلة وآخر صفحة قرأتها.
-        </p>
-      )}
 
       <div className="flex justify-center rounded-2xl bg-stone-200 p-4 min-h-[70vh]">
         <Document
