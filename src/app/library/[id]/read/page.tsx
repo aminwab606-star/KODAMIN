@@ -21,6 +21,7 @@ export default async function ReadPage({ params }: { params: Promise<{ id: strin
       allowDownload={book.allow_download}
       initialPage={state.lastPage}
       loggedIn={!!state.user}
+      initialFavorite={state.isFavorite}
     />
   );
 }
