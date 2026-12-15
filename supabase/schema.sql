@@ -129,3 +129,17 @@ create policy "admins manage covers" on storage.objects
 -- 1) Créez votre compte dans Authentication > Users (email + mot de passe).
 -- 2) Exécutez ensuite (remplacez l'UUID par le vôtre) :
 --    insert into public.admin_users (user_id) values ('VOTRE-UUID-ICI');
+
+
+-- Allow public readers to obtain signed URLs for PDFs belonging to visible books.
+-- The bucket remains private; only the app can mint short-lived signed URLs.
+drop policy if exists "visible PDFs readable by readers" on storage.objects;
+create policy "visible PDFs readable by readers" on storage.objects
+  for select using (
+    bucket_id = 'books-pdf'
+    and exists (
+      select 1 from public.books
+      where public.books.pdf_path = storage.objects.name
+        and public.books.is_visible = true
+    )
+  );
