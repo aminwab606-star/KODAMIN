@@ -30,9 +30,19 @@ export default function PdfReader({ bookId, title, fileUrl, allowDownload, initi
 
   const file = useMemo(() => ({ url: fileUrl }), [fileUrl]);
 
-  // حفظ آخر صفحة وصل إليها القارئ (للمستخدم المسجّل)
+  // استرجاع آخر صفحة محلياً للزائر، أو من الحساب للمستخدم المسجّل.
   useEffect(() => {
-    if (!loggedIn || !numPages) return;
+    if (loggedIn) return;
+    const saved = Number(window.localStorage.getItem(`kodamin-reading-${bookId}`));
+    if (saved > 0) setPage(saved);
+  }, [bookId, loggedIn]);
+
+  useEffect(() => {
+    if (!numPages) return;
+    if (!loggedIn) {
+      window.localStorage.setItem(`kodamin-reading-${bookId}`, String(page));
+      return;
+    }
     const t = setTimeout(() => saveLastPage(bookId, page), 600);
     return () => clearTimeout(t);
   }, [page, bookId, loggedIn, numPages]);
