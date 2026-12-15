@@ -1,21 +1,25 @@
 import Link from "next/link";
 import { SITE_NAME, ASSISTANT_NAME } from "@/lib/constants";
 
+const links = [
+  { href: "/", label: "الرئيسية" },
+  { href: "/library", label: "المكتبة" },
+  { href: "/assistant", label: ASSISTANT_NAME },
+  { href: "/admin", label: "الإدارة" },
+];
+
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/85 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2" aria-label={SITE_NAME}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-700 font-bold text-white">
-            K
-          </span>
-          <span className="text-lg font-bold tracking-wide text-stone-900">{SITE_NAME}</span>
+    <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" className="flex items-center gap-3" aria-label={SITE_NAME}>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-lg font-black text-white shadow-sm">K</span>
+          <span className="text-xl font-black tracking-wide text-slate-950">{SITE_NAME}</span>
         </Link>
-        <ul className="flex items-center gap-5 text-sm font-medium text-stone-700">
-          <li><Link href="/" className="hover:text-indigo-700">الرئيسية</Link></li>
-          <li><Link href="/library" className="hover:text-indigo-700">مكتبة {SITE_NAME}</Link></li>
-          <li><Link href="/assistant" className="hover:text-indigo-700">{ASSISTANT_NAME}</Link></li>
-          <li><Link href="/admin" className="text-stone-400 hover:text-stone-700">الإدارة</Link></li>
+        <ul className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-stone-600">
+          {links.map((link) => (
+            <li key={link.href}><Link href={link.href} className="transition hover:text-indigo-700">{link.label}</Link></li>
+          ))}
         </ul>
       </nav>
     </header>
